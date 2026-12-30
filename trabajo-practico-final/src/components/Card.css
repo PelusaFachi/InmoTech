@@ -106,3 +106,13 @@
   transform: translateY(-2px);
   border-top-color: var(--card-accent-border);
 }
+
+.cards-container .card {
+  border: 1px solid var(--accent);
+  border-top-width: 4px;
+}
+
+.contrato-unidad + .contrato-unidad {
+  border-top: 1px solid var(--card-accent);
+  padding-top: 1rem;
+}

@@ -119,3 +119,11 @@ a:visited {
 a:hover {
   text-decoration: underline;
 }
+
+.card.contrato-resumen {
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto 1.5rem;
+  border: 1px solid var(--accent);
+  border-top-width: 4px;
+}
