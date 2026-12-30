@@ -1,0 +1,35 @@
+ad5c119 | PelusaFachi <facundourio100@gmail.com> | docs: volvi a actualizar el README.md para lanzar la primera version del proyecto
+68c6d63 | PelusaFachi <facundourio100@gmail.com> | docs: actualice el README.md con ligeros cambios
+bdfbd17 | PelusaFachi <facundourio100@gmail.com> | docs: agregue una descripcion inicial del proyecto en el README.md
+0f9b835 | PelusaFachi <facundourio100@gmail.com> | feat: agregue cambios sueltos que quedaron sueltos durante el desarrollo
+03573a2 | PelusaFachi <facundourio100@gmail.com> | feat: adapte el useCrud.jsx con calculos.js
+dd94a17 | PelusaFachi <facundourio100@gmail.com> | fix: implemente un estilo y agregue mas informacion al footer, antes se veia mas simple y aburrido
+6cd21c6 | PelusaFachi <facundourio100@gmail.com> | feat: agregue un resumen de dos indices representados a traves de una tabla anual
+2f9dbe0 | PelusaFachi <facundourio100@gmail.com> | fix: corregi unos cuantos estilos que a mi parecer no se veian bien a en casi todas las paginas
+0ce225c | PelusaFachi <facundourio100@gmail.com> | feat: adapte las funciones del CRUD y del stored.js, para que finalmente se puedan gestionar los datos
+191286b | PelusaFachi <facundourio100@gmail.com> | fix: agregue mejora visual, se veian muy aburrido los indicadores
+6f49bb0 | PelusaFachi <facundourio100@gmail.com> | feat: agregue store.js, para que se almacenen datos que fueron eliminados y no se rompa el programa
+4c7bbf8 | PelusaFachi <facundourio100@gmail.com> | feat: agregue el Modal.jsx y y campos.js para el formulario CRUD
+b6d0bc0 | PelusaFachi <facundourio100@gmail.com> | feat: agregue las operaciones CRUD como hook y componente para implementarle un estilo al CRUD
+0e2f809 | PelusaFachi <facundourio100@gmail.com> | feat: agregue un buscador y un filtro como componentes y a los dos les di un estilo visual
+a689020 | PelusaFachi <facundourio100@gmail.com> | feat: agregue un hook que es una opcion adicional de un pago, para que el usuario pueda cancelar la mora
+24279f4 | PelusaFachi <facundourio100@gmail.com> | feat: implemente un formato principal, para que no se dificulte la operacion
+92cfa74 | PelusaFachi <facundourio100@gmail.com> | feat: agregue una funcion util que realiza calculos de cada parametro que exija un contrato
+d975ae4 | PelusaFachi <facundourio100@gmail.com> | feat: agregue un llamado de dos APIs que corresponden a indices de ICL e IPC
+ce10332 | PelusaFachi <facundourio100@gmail.com> | fix: agregue un componente para que sepa diferenciar el tipo de unidad que haya leido el programa y no haya informacion incompleta en determinadas unidades
+d60688b | PelusaFachi <facundourio100@gmail.com> | fix: agregue unos estilos adicionales para el index.css y Card.css ya que no se veian del todo bien la informacion de cada contrato
+4766001 | PelusaFachi <facundourio100@gmail.com> | feat: agregue un objeto adicional que corresponde a pagos (pagos.js) y a su vez agregue como componentes algunas funciones que tienen que ver con el detalle de un resumen de un pago mensual
+5c774cd | PelusaFachi <facundourio100@gmail.com> | feat: agregue paginas adicionales de cada objeto (contratos, personas y unidades)
+8930136 | PelusaFachi <facundourio100@gmail.com> | feat: implemente el componente del boton volver (backlink) y agregue un estilo
+1dfa960 | PelusaFachi <facundourio100@gmail.com> | feat: desarrolle el navbar y le implemente un estilo al navbar
+ecd2809 | PelusaFachi <facundourio100@gmail.com> | feat: corregi los datos de precarga para que haya mas trazabilidad, y esos cambios los adapte a Unidades.jsx y Contratos.jsx
+ce77d88 | PelusaFachi <facundourio100@gmail.com> | fix: elimine algunas frases que no crei conveniente
+d5e82ce | PelusaFachi <facundourio100@gmail.com> | chore: instale la biblioteca de iconos de lucide-react
+1cf4675 | PelusaFachi <facundourio100@gmail.com> | fix: corregi el estilo visual de los links, para que tengan un color estatico y no cambien de aspecto
+655173d | PelusaFachi <facundourio100@gmail.com> | fix: cree un componente para reciclar codigo, mejora visual de las tarjets en cada pagina y corregi el estilo visual de las tarjetas
+fb706f1 | PelusaFachi <facundourio100@gmail.com> | feat: agregue funciones visuales a las paginas principals (Inicio, Personas, Unidades y Contratos), adapte las tarjetas a cada pagina y realice una precarga de datos de cada objeto
+7e73a42 | PelusaFachi <facundourio100@gmail.com> | feat: agregar tarjeta (Card) y sus dimensiones
+59d3e63 | PelusaFachi <facundourio100@gmail.com> | feat: asignar colores iniciales a variables globales
+45261d1 | PelusaFachi <facundourio100@gmail.com> | feat: agregar componentes Navbar y Footer
+6b52150 | PelusaFachi <facundourio100@gmail.com> | feat: rutas iniciales en App.jsx (Inicio, Contratos, Unidades, Personas) y asignación del Layout
+bc106ed | PelusaFachi <facundourio100@gmail.com> | chore: inicialización y configuración del proyecto (Vite + react-router-dom)
