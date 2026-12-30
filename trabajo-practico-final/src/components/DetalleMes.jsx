@@ -10,13 +10,16 @@ export default function DetalleMes({ contrato, item, moraAnulada, onCambiarMora 
     <>
       <p><strong>{pago.estado}</strong></p>
       <p>Vence: {vencimiento.toLocaleDateString("es-AR")}</p>
-      {pct !== undefined && <p>{contrato.indice} aplicado: {pct.toFixed(2)}%</p>}
-      {valor !== null && <p>Valor con índice acumulado: {$(valor)}</p>}
+      {contrato.moneda === "ARS" && pct !== undefined && <p>{contrato.indice} aplicado: {pct.toFixed(2)}%</p>}
+      {contrato.moneda === "ARS" && valor !== null && <p>Valor con índice acumulado: {$(valor)}</p>}
       {alquiler === null && <p>Índice aún no publicado</p>}
       {importe && (
         <>
           <p>Alquiler: {$(alquiler)}</p>
-          <p>+ Tasa municipal: {$(importe.tasa)}</p>
+          <p>
+            {contrato.moneda === "ARS" ? "+ " : "Aparte, en pesos: "}Tasa municipal:{" "}
+            {plata(importe.tasa, "ARS")}
+          </p>
           <p>
             + Mora ({importe.dias} días): {moraAnulada ? "anulada" : $(importe.mora)}
           </p>
@@ -25,7 +28,7 @@ export default function DetalleMes({ contrato, item, moraAnulada, onCambiarMora 
       )}
       {pago.fecha_pago && (
         <>
-          <p>Pagado el {pago.fecha_pago} ({pago.metodo_pago})</p>
+          <p>Fecha de pago: {pago.fecha_pago} ({pago.metodo_pago})</p>
           <p>Pagó: {nombreCompleto(pago.nombre)}</p>
           <p>Atendió: {pago.nombre_empleado}</p>
         </>
