@@ -1,128 +1,73 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { FileText } from "lucide-react";
-import CardGrid from "../components/CardGrid";
 import DatosUnidad from "../components/DatosUnidad";
+import DatosContrato from "../components/DatosContrato";
+import CardGrid from "../components/CardGrid";
 import SearchBar from "../components/SearchBar";
 import FilterBar from "../components/FilterBar";
-import { CONTRATOS_INICIALES } from "../data/contratos";
+import { useDatos } from "../data/store";
+import useCrud from "../hooks/useCrud";
 import { nombreCompleto, normalizarTexto } from "../utils/formato";
 
+const opciones = (lista, campo, todos = "Todos") => [
+  { value: "", label: todos },
+  ...[...new Set(lista.map((x) => x[campo]).filter(Boolean))].map((v) => ({ value: v, label: v })),
+];
+
 export default function Contratos() {
+  const { contratos } = useDatos();
+  const crud = useCrud("contratos");
   const [busqueda, setBusqueda] = useState("");
-  const [estadoFiltro, setEstadoFiltro] = useState("");
-  const [indiceFiltro, setIndiceFiltro] = useState("");
-  const [actualizacionFiltro, setActualizacionFiltro] = useState("");
-
-  const opcionesEstado = useMemo(() => {
-    const valores = [
-      ...new Set(CONTRATOS_INICIALES.map((c) => c.estado).filter(Boolean)),
-    ];
-    return [
-      { value: "", label: "Todos" },
-      ...valores.map((v) => ({ value: v, label: v })),
-    ];
-  }, []);
-
-  const opcionesIndice = useMemo(() => {
-    const valores = [
-      ...new Set(CONTRATOS_INICIALES.map((c) => c.indice).filter(Boolean)),
-    ];
-    return [
-      { value: "", label: "Todos" },
-      ...valores.map((v) => ({ value: v, label: v })),
-    ];
-  }, []);
-
-  const opcionesActualizacion = useMemo(() => {
-    const valores = [
-      ...new Set(CONTRATOS_INICIALES.map((c) => c.actualizacion).filter(Boolean)),
-    ];
-    return [
-      { value: "", label: "Todas" },
-      ...valores.map((v) => ({ value: v, label: v })),
-    ];
-  }, []);
-
+  const [estado, setEstado] = useState("");
+  const [indice, setIndice] = useState("");
+  const [actualizacion, setActualizacion] = useState("");
   const q = normalizarTexto(busqueda);
 
-  const contratosFiltrados = CONTRATOS_INICIALES.filter((contrato) => {
-    if (estadoFiltro && contrato.estado !== estadoFiltro) return false;
-    if (indiceFiltro && contrato.indice !== indiceFiltro) return false;
-    if (actualizacionFiltro && contrato.actualizacion !== actualizacionFiltro) {
-      return false;
-    }
+  const filtrados = contratos.filter((c) => {
+    if (estado && c.estado !== estado) return false;
+    if (indice && c.indice !== indice) return false;
+    if (actualizacion && c.actualizacion !== actualizacion) return false;
 
-    if (!q) return true;
-
-    const inquilino = contrato.inquilino ? nombreCompleto(contrato.inquilino) : "";
-    const unidadesTexto = (contrato.unidades ?? [])
-      .map((unidad) =>
-        [unidad.tipo, unidad.direccion, unidad.edificio, unidad.piso, unidad.numero]
-          .filter(Boolean)
-          .join(" ")
-      )
-      .join(" ");
-
-    return [
-      contrato.id,
-      contrato.estado,
-      contrato.indice,
-      contrato.actualizacion,
-      inquilino,
-      unidadesTexto,
-    ].some((campo) => normalizarTexto(campo).includes(q));
+    const unidades = c.unidades.flatMap((u) => [u.tipo, u.direccion, u.edificio, u.piso, u.numero]);
+    const inquilino = c.inquilino ? nombreCompleto(c.inquilino) : "";
+    return [c.id, c.estado, c.indice, c.actualizacion, inquilino, unidades.join(" ")]
+      .some((campo) => normalizarTexto(campo).includes(q));
   });
 
   return (
     <section>
       <header>
-        <h1>Contratos <FileText /></h1>
-        <SearchBar
-          value={busqueda}
-          onChange={setBusqueda}
-          placeholder="Buscar por inquilino, unidad o estado…"
-          label="Buscar contratos"
-        />
+        <div className="titulo-crud">
+          <h1>Contratos <FileText /></h1>
+          {crud.boton}
+        </div>
+        <SearchBar value={busqueda} onChange={setBusqueda} placeholder="Buscar por inquilino, unidad o estado…" label="Buscar" />
         <FilterBar
           filters={[
-            {
-              key: "estado",
-              label: "Estado",
-              value: estadoFiltro,
-              onChange: setEstadoFiltro,
-              options: opcionesEstado,
-            },
-            {
-              key: "indice",
-              label: "Índice",
-              value: indiceFiltro,
-              onChange: setIndiceFiltro,
-              options: opcionesIndice,
-            },
-            {
-              key: "actualizacion",
-              label: "Actualización",
-              value: actualizacionFiltro,
-              onChange: setActualizacionFiltro,
-              options: opcionesActualizacion,
-            },
+            { key: "estado", label: "Estado", value: estado, onChange: setEstado, options: opciones(contratos, "estado") },
+            { key: "indice", label: "Índice", value: indice, onChange: setIndice, options: opciones(contratos, "indice") },
+            { key: "actualizacion", label: "Actualización", value: actualizacion, onChange: setActualizacion, options: opciones(contratos, "actualizacion", "Todas") },
           ]}
         />
       </header>
 
+      {filtrados.length === 0 && <p>No hay resultados.</p>}
       <CardGrid
-        items={contratosFiltrados}
+        items={filtrados}
+        renderActions={crud.acciones}
         getLink={(contrato) => `/contratos/${contrato.id}`}
         renderItem={(contrato) => (
           <div className="contrato-card">
-            <h3>{nombreCompleto(contrato.inquilino)}</h3>
+            <h3>Contrato #{contrato.id}</h3>
+            <DatosContrato contrato={contrato} />
+            <hr className="separador" />
             {contrato.unidades.map((unidad) => (
               <DatosUnidad key={unidad.id} unidad={unidad} />
             ))}
-            <p>Estado: {contrato.estado}</p>
           </div>
         )}
       />
+      {crud.modales}
     </section>
   );
 }

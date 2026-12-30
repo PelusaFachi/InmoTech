@@ -1,99 +1,54 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Building2 } from "lucide-react";
-import CardGrid from "../components/CardGrid";
 import DatosUnidad from "../components/DatosUnidad";
+import CardGrid from "../components/CardGrid";
 import SearchBar from "../components/SearchBar";
 import FilterBar from "../components/FilterBar";
-import { UNIDADES_INICIALES } from "../data/unidades";
+import { useDatos } from "../data/store";
+import useCrud from "../hooks/useCrud";
 import { normalizarTexto } from "../utils/formato";
 
+const opciones = (lista, campo, todos = "Todos") => [
+  { value: "", label: todos },
+  ...[...new Set(lista.map((x) => x[campo]).filter(Boolean))].map((v) => ({ value: v, label: v })),
+];
+
 export default function Unidades() {
+  const { unidades } = useDatos();
+  const crud = useCrud("unidades");
   const [busqueda, setBusqueda] = useState("");
-  const [tipoFiltro, setTipoFiltro] = useState("");
-  const [disponibilidadFiltro, setDisponibilidadFiltro] = useState("");
-
-  const opcionesTipo = useMemo(() => {
-    const valores = [
-      ...new Set(
-        UNIDADES_INICIALES.flatMap((u) =>
-          [u.tipo, ...(u.unidades ?? []).map((x) => x.tipo)].filter(Boolean)
-        )
-      ),
-    ];
-    return [
-      { value: "", label: "Todos" },
-      ...valores.map((v) => ({ value: v, label: v })),
-    ];
-  }, []);
-
-  const opcionesDisponibilidad = useMemo(() => {
-    const valores = [
-      ...new Set(UNIDADES_INICIALES.map((u) => u.disponibilidad).filter(Boolean)),
-    ];
-    return [
-      { value: "", label: "Todas" },
-      ...valores.map((v) => ({ value: v, label: v })),
-    ];
-  }, []);
-
+  const [tipo, setTipo] = useState("");
+  const [disponibilidad, setDisponibilidad] = useState("");
   const q = normalizarTexto(busqueda);
 
-  const unidadesFiltradas = UNIDADES_INICIALES.filter((unidad) => {
-    if (disponibilidadFiltro && unidad.disponibilidad !== disponibilidadFiltro) {
-      return false;
-    }
+  const filtrados = unidades.filter((u) => {
+    if (tipo && u.tipo !== tipo) return false;
+    if (disponibilidad && u.disponibilidad !== disponibilidad) return false;
 
-    if (tipoFiltro) {
-      const coincideTipo =
-        unidad.tipo === tipoFiltro ||
-        (unidad.unidades ?? []).some((x) => x.tipo === tipoFiltro);
-      if (!coincideTipo) return false;
-    }
-
-    if (!q) return true;
-
-    return [
-      unidad.tipo,
-      unidad.direccion,
-      unidad.edificio,
-      unidad.piso,
-      unidad.numero,
-      unidad.disponibilidad,
-    ].some((campo) => normalizarTexto(campo).includes(q));
+    return [u.tipo, u.direccion, u.edificio, u.piso, u.numero, u.disponibilidad]
+      .some((campo) => normalizarTexto(campo ?? "").includes(q));
   });
 
   return (
     <section>
       <header>
-        <h1>Unidades <Building2 /></h1>
-        <SearchBar
-          value={busqueda}
-          onChange={setBusqueda}
-          placeholder="Buscar por dirección, tipo o disponibilidad…"
-          label="Buscar unidades"
-        />
+        <div className="titulo-crud">
+          <h1>Unidades <Building2 /></h1>
+          {crud.boton}
+        </div>
+        <SearchBar value={busqueda} onChange={setBusqueda} placeholder="Buscar por dirección, tipo o disponibilidad…" label="Buscar" />
         <FilterBar
           filters={[
-            {
-              key: "tipo",
-              label: "Tipo de unidad",
-              value: tipoFiltro,
-              onChange: setTipoFiltro,
-              options: opcionesTipo,
-            },
-            {
-              key: "disponibilidad",
-              label: "Disponibilidad",
-              value: disponibilidadFiltro,
-              onChange: setDisponibilidadFiltro,
-              options: opcionesDisponibilidad,
-            },
+            { key: "tipo", label: "Tipo de unidad", value: tipo, onChange: setTipo, options: opciones(unidades, "tipo") },
+            { key: "disponibilidad", label: "Disponibilidad", value: disponibilidad, onChange: setDisponibilidad, options: opciones(unidades, "disponibilidad", "Todas") },
           ]}
         />
       </header>
 
+      {filtrados.length === 0 && <p>No hay resultados.</p>}
       <CardGrid
-        items={unidadesFiltradas}
+        items={filtrados}
+        renderActions={crud.acciones}
         getLink={(unidad) => `/unidades/${unidad.id}`}
         renderItem={(unidad) => (
           <div className="unidad-card">
@@ -102,6 +57,7 @@ export default function Unidades() {
           </div>
         )}
       />
+      {crud.modales}
     </section>
   );
 }

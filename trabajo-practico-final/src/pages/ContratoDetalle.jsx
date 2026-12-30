@@ -2,18 +2,24 @@ import { useParams } from "react-router-dom";
 import CardGrid from "../components/CardGrid";
 import ResumenContrato from "../components/ResumenContrato";
 import DetalleMes from "../components/DetalleMes";
+import BackLink from "../components/BackLink";
 import useIndices from "../hooks/useIndices";
 import useMorasAnuladas from "../hooks/useMorasAnuladas";
+import useCrud from "../hooks/useCrud";
+import { useDatos } from "../data/store";
 import { armarHistorial } from "../utils/calculos";
-import { CONTRATOS_INICIALES } from "../data/contratos";
-import BackLink from "../components/BackLink";
 
 export default function ContratoDetalle() {
   const { id } = useParams();
-  const contrato = CONTRATOS_INICIALES.find((c) => c.id === Number(id));
+  const { contratos, pagos } = useDatos();
+  const contrato = contratos.find((c) => c.id === Number(id));
 
-  const { porMes, error } = useIndices(contrato);
+  const indices = useIndices(contrato);
+  const enDolares = contrato?.moneda === "USD";
+  const porMes = enDolares ? {} : indices.porMes;
+  const error = !enDolares && indices.error;
   const [morasAnuladas, cambiarMora] = useMorasAnuladas();
+  const crud = useCrud("pagos", contrato);
 
   if (!contrato) return <p>No se encontró el contrato.</p>;
 
@@ -24,13 +30,17 @@ export default function ContratoDetalle() {
 
       <ResumenContrato contrato={contrato} />
 
-      <h2>Historial de pagos</h2>
+      <div className="titulo-crud">
+        <h2 style={{ gridColumn: 2 }}>Historial de pagos</h2>
+        {crud.boton}
+      </div>
       {error && <p>No se pudieron traer los índices. Probá recargar la página.</p>}
       {!error && !porMes && <p>Cargando índices…</p>}
       {porMes && (
         <CardGrid
-          items={armarHistorial(contrato, porMes)}
+          items={armarHistorial(contrato, porMes, pagos)}
           getTitle={(item) => item.titulo}
+          renderActions={crud.acciones}
           renderItem={(item) => {
             const clave = `${contrato.id}-${item.id}`;
             return (
@@ -44,6 +54,7 @@ export default function ContratoDetalle() {
           }}
         />
       )}
+      {crud.modales}
     </section>
   );
 }

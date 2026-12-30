@@ -1,13 +1,13 @@
 import { useParams } from "react-router-dom";
 import Card from "../components/Card";
 import "../components/Card.css";
-import { PERSONAS_INICIALES } from "../data/personas";
+import { useDatos } from "../data/store";
 import BackLink from "../components/BackLink";
 
 export default function PersonaDetalle() {
   const { id } = useParams();
-  // el id de la URL llega como texto
-  const persona = PERSONAS_INICIALES.find((p) => p.id === Number(id));
+  const { personas } = useDatos();
+  const persona = personas.find((p) => p.id === Number(id));
 
   return (
     <section>

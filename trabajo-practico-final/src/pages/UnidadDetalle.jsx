@@ -1,12 +1,14 @@
+import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import Card from "../components/Card";
 import "../components/Card.css";
-import { UNIDADES_INICIALES } from "../data/unidades";
+import { useDatos } from "../data/store";
 import BackLink from "../components/BackLink";
 
 export default function UnidadDetalle() {
   const { id } = useParams();
-  const unidad = UNIDADES_INICIALES.find((u) => u.id === Number(id));
+  const { unidades } = useDatos();
+  const unidad = unidades.find((u) => u.id === Number(id));
 
   return (
     <section>
@@ -24,12 +26,14 @@ export default function UnidadDetalle() {
             <p>Disponibilidad: {unidad.disponibilidad}</p>
             <p>Partida municipal: {unidad.partida_municipal}</p>
             <p>Clave de partida municipal: {unidad.clave_municipal}</p>
-            <p>
-              Propietario:{" "}
-              <BackLink to={`/personas/${unidad.propietario.id}`}>
-                {unidad.propietario.nombre} {unidad.propietario.apellido}
-              </BackLink>
-            </p>
+            {unidad.propietario && (
+              <p>
+                Propietario:{" "}
+                <Link to={`/personas/${unidad.propietario.id}`}>
+                  {unidad.propietario.nombre} {unidad.propietario.apellido}
+                </Link>
+              </p>
+            )}
           </Card>
         </div>
       )}
