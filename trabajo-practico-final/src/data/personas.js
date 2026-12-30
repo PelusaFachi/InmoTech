@@ -1,0 +1,32 @@
+export const PERSONAS_INICIALES = [
+  {
+    id: 1,
+    nombre: 'Martín',
+    apellido: 'Gómez',
+    dni: '38451209',
+    cuit: '20-38451209-4',
+    rol: 'Inquilino',
+    telefono: '11-3434-3434',
+    mail: 'mart_gom@yahoo.com',
+  },
+  {
+    id: 2,
+    nombre: 'Laura',
+    apellido: 'Fernández',
+    dni: '29110456',
+    cuit: '27-29110456-8',
+    rol: 'Propietaria',
+    telefono: '11-9943-1247',
+    mail: 'laura_fer1@gmail.com',
+  },
+  {
+    id: 3,
+    nombre: 'Carlos',
+    apellido: 'Pereyra',
+    dni: '33789012',
+    cuit: '20-33789012-1',
+    rol: 'Garante',
+    telefono: '11-8812-0091',
+    mail: 'carlitos.pereyra@hotmail.com.ar',
+  },
+];
