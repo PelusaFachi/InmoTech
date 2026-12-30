@@ -1,0 +1,46 @@
+.card {
+  --bg-surface: var(--bg);
+  --bg-subtle: var(--code-bg);
+  --border-color: var(--border);
+  --text-main: var(--text-h);
+  --text-muted: var(--text);
+  --card-accent: var(--accent);
+  --card-accent-bg: var(--accent-bg);
+  --card-accent-border: var(--accent-border);
+  --card-shadow: var(--shadow);
+  --radius: 12px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.card-body p {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
