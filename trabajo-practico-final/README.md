@@ -1,26 +1,23 @@
 # InmoTech
 
-Aplicación web SPA (Single Page Application) para la gestión integral de alquileres, desarrollada como trabajo práctico final con **React**, **Vite**, **React Router DOM** y **Lucide React**. Permite administrar personas, unidades, contratos y pagos, con cálculos financieros, validación de fechas en formato `DD/MM/AAAA`, consulta de índices económicos (**ICL** e **IPC**) y persistencia local.
+## Descripción del Proyecto
+Aplicación web SPA (Single Page Application) para la gestión integral de alquileres, desarrollada como trabajo práctico final con **React**, **Vite**, **React Router DOM** y **Lucide React**. Permite administrar personas, unidades, contratos y pagos, con cálculos financieros, validación de fechas en formato `DD/MM/AAAA`, consulta de índices económicos (**ICL** e **IPC**) y persistencia local (`localStorage`).
 
-## Stack tecnológico
-
-- **Bundler / Dev Server:** Vite
-- **UI:** React (Hooks, `useSyncExternalStore`, formularios dinámicos y modales con `<dialog>`)
-- **Ruteo:** React Router DOM (`BrowserRouter` / rutas anidadas y vistas de detalle)
+## Tecnologías Utilizadas
+- **Core:** React + Vite
+- **Navegación:** React Router DOM (rutas dinámicas y vistas de detalle)
 - **Iconografía:** Lucide React
+- **Estado y Persistencia:** Custom hooks (`useCrud.jsx`, `useIndices.js`, `useMorasAnuladas.js`) y `src/data/store.js`
 - **Estilos:** CSS modular por componente/vista (CSS Grid, variables CSS y `color-mix`)
 - **Calidad de código:** ESLint (`eslint.config.js`)
 
-## Características principales
-
-- **CRUD desacoplado:** orquestado por `src/hooks/useCrud.jsx`, esquemas de campos en `src/hooks/campos.js`, contenedor/formulario en `src/components/Modal.jsx` y estilos compartidos en `src/components/Crud.css`.
-- **Persistencia y archivo:** gestión de estado en `src/data/store.js` (`localStorage` bajo `gestion-v1`), datos semilla en `src/data/` (`personas.js`, `unidades.js`, `contratos.js`, `pagos.js`), archivado de registros y control de borrado (incluyendo bloqueo si existen meses impagos).
-- **Índices económicos y cálculos:** consulta de series oficiales en `src/services/indices.js` y `src/hooks/useIndices.js` (ICL / IPC), cálculos de contratos e historial en `src/utils/calculos.js`, formato en `src/utils/formato.js` y opción de anulación de mora en `src/hooks/useMorasAnuladas.js`.
-- **Validación de fechas:** manejo en `DD/MM/AAAA` con parseo consistente (`parsearFechaDMY`) para evitar discrepancias entre navegadores.
-- **Navegación y vistas:** tablero inicial con tarjetas `Indicador` y resumen anual (`ResumenAnual.jsx`), listados con búsqueda (`SearchBar`) y filtros (`FilterBar`), y páginas de detalle para contratos, personas y unidades.
+## Características Principales
+- **CRUD desacoplado:** `src/hooks/useCrud.jsx`, campos en `src/hooks/campos.js`, `src/components/Modal.jsx` y estilos en `src/components/Crud.css`.
+- **Archivo y control de borrado:** persistencia en `localStorage` (`gestion-v1`), datos semilla en `src/data/` y resguardo ante meses impagos.
+- **Índices y cálculos:** `src/services/indices.js`, `src/utils/calculos.js` y `src/utils/formato.js`.
+- **Tablero y vistas:** tarjetas `Indicador`, `ResumenAnual.jsx`, `SearchBar`, `FilterBar` y detalle de contratos, personas y unidades.
 
 ## Estructura del proyecto
-
 ```text
 trabajo-practico-final/
 ├── src/
@@ -74,6 +71,7 @@ trabajo-practico-final/
 ├── eslint.config.js
 ├── package.json
 └── vite.config.js
+```
 
 # Instalar dependencias
 npm install
