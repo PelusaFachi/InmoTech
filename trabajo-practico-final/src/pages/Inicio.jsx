@@ -1,30 +1,26 @@
-import CardGrid from "../components/CardGrid";
-import { House } from "lucide-react";
-import { PERSONAS_INICIALES } from "../data/personas";
-import { UNIDADES_INICIALES } from "../data/unidades";
-import { CONTRATOS_INICIALES } from "../data/contratos";
-
-const INDICADORES = [
-  { id: "unidades", titulo: "Unidades totales", valor: UNIDADES_INICIALES.length },
-  { id: "contratos", titulo: "Contratos vigentes", valor: CONTRATOS_INICIALES.filter((c) => c.estado === "Vigente").length },
-  { id: "personas", titulo: "Personas registradas", valor: PERSONAS_INICIALES.length },
-];
+import { Building2, FileText, Users } from "lucide-react";
+import Indicador from "../components/Indicador";
+import ResumenAnual from "../components/ResumenAnual";
+import { useDatos } from "../data/store";
 
 export default function Inicio() {
+  const { unidades, contratos, personas } = useDatos();
+  const vigentes = contratos.filter((c) => c.estado === "Vigente").length;
+
   return (
     <section>
       <header>
-        <h1>Inicio <House></House></h1>
+        <h1>Panel de Gestión</h1>
         <p>Resumen general de unidades, personas y contratos activos.</p>
       </header>
 
-      <section aria-label="Indicadores principales">
-        <CardGrid
-          items={INDICADORES}
-          getTitle={(indicador) => indicador.titulo}
-          renderItem={(indicador) => <p>{indicador.valor}</p>}
-        />
+      <section className="indicadores" aria-label="Indicadores principales">
+        <Indicador to="/unidades" titulo="Unidades totales" valor={unidades.length} Icono={Building2} />
+        <Indicador to="/contratos" titulo="Contratos vigentes" valor={vigentes} Icono={FileText} />
+        <Indicador to="/personas" titulo="Personas registradas" valor={personas.length} Icono={Users} />
       </section>
+
+      <ResumenAnual />
     </section>
   );
 }
