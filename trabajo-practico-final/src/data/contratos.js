@@ -1,13 +1,14 @@
+import { PERSONAS_INICIALES } from "./personas";
 import { UNIDADES_INICIALES } from "./unidades";
 
 export const CONTRATOS_INICIALES = [
   {
     id: 1,
-    codigo: "C-001",
-    unidades: [UNIDADES_INICIALES[0]], // el objeto completo
-    inquilino: "Martín Gómez",
+    unidades: [UNIDADES_INICIALES[0], UNIDADES_INICIALES[3]],
+    inquilino: PERSONAS_INICIALES[0],
     estado: "Vigente",
-    prontuario: "Sin observaciones",
-    actualizacion: "Cada 3 meses",
+    prontuario: "1%",
+    actualizacion: "Cuatrimestral",
+    alquiler: "900000"
   },
 ];

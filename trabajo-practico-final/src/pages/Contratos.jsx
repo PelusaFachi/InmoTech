@@ -15,18 +15,21 @@ export default function Contratos() {
         renderItem={(contrato) => (
           <div className="contrato-card">
             <h3>
-              {contrato.inquilino}
+              {contrato.inquilino.nombre} {contrato.inquilino.apellido}
             </h3>
             {contrato.unidades.map((unidad) => (
-              <div key={unidad.id}>
+              <div key={unidad.id} className="contrato-unidad">
                 <p>
                   Edificio: {unidad.edificio}
                 </p>
                 <p>
-                  Departamento: {unidad.departamento}
+                  Numero: {unidad.numero}
                 </p>
                 <p>
-                  Propietario: {unidad.propietario}
+                  Propietario: {unidad.propietario.nombre} {unidad.propietario.apellido}
+                </p>
+                <p>
+                  Tipo: {unidad.tipo}
                 </p>
               </div>
             ))}

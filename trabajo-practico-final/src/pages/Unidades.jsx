@@ -14,7 +14,8 @@ export default function Unidades() {
         renderItem={(unidad) => (
           <div className="unidad-card">
             <h3>
-              {unidad.propietario} | {unidad.edificio} | {unidad.departamento} 
+              {unidad.propietario.nombre} {unidad.propietario.apellido} | {unidad.tipo}
+              {unidad.numero && ` | ${unidad.numero}`}
             </h3>
             {unidad.piso && <p>Piso: {unidad.piso}</p>}
             <p>Disponibilidad: {unidad.disponibilidad}</p>

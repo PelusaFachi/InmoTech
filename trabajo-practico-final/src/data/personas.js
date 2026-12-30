@@ -25,7 +25,7 @@ export const PERSONAS_INICIALES = [
     apellido: 'Pereyra',
     dni: '33789012',
     cuit: '20-33789012-1',
-    rol: 'Garante',
+    rol: 'Propietario',
     telefono: '11-8812-0091',
     mail: 'carlitos.pereyra@hotmail.com.ar',
   },
