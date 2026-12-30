@@ -91,6 +91,10 @@ trabajo-practico-final/
 ├── package.json
 └── vite.config.js
 ```
+## Instalación y ejecución local
+
+# Clonar el repositorio:
+`git clone https://github.com/PelusaFachi/InmoTech.git`
 
 # Instalar dependencias
 npm install
