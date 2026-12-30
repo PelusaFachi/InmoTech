@@ -27,8 +27,6 @@ function mesSiguienteUTC(fechaIso) {
   return new Date(Date.UTC(anio, mes, 1)).toISOString().slice(0, 7);
 }
 
-// Agrupa una serie diaria por "YYYY-MM" y conserva el último registro disponible del mes
-// (evita depender de días 30/31 y contempla fines de semana o feriados).
 function cierresPorMes(detalle = []) {
   const ordenados = [...detalle]
     .filter(
@@ -48,7 +46,6 @@ function cierresPorMes(detalle = []) {
   return [...ultimoPorMes.values()];
 }
 
-// INDEC: variación mensual del IPC (viene como 0.025 = 2,5%)
 export async function traerIPC(desde, signal) {
   const desdeIso = normalizarDesde(desde);
 
@@ -66,9 +63,6 @@ export async function traerIPC(desde, signal) {
   );
 }
 
-// BCRA: el ICL es un índice diario (variable 40).
-// Compara el último cierre disponible de cada mes contra el mes anterior
-// y asigna esa variación al mes siguiente.
 export async function traerICL(desde, signal) {
   const desdeIso = normalizarDesde(desde);
   const inicioIso = primerDiaMesAnteriorUTC(desdeIso);

@@ -17,6 +17,25 @@ Aplicación web SPA (Single Page Application) para la gestión integral de alqui
 - **Índices y cálculos:** `src/services/indices.js`, `src/utils/calculos.js` y `src/utils/formato.js`.
 - **Tablero y vistas:** tarjetas `Indicador`, `ResumenAnual.jsx`, `SearchBar`, `FilterBar` y detalle de contratos, personas y unidades.
 
+## APIs Integradas
+El consumo de datos externos está encapsulado en `src/services/indices.js` y gestionado mediante el hook `src/hooks/useIndices.js`:
+
+- **ICL (Índice de Contratos de Locación — BCRA):**  
+  `https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/40`
+- **IPC (Índice de Precios al Consumidor — Datos Argentina):**  
+  `https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26:percent_change`
+
+Ambos endpoints se consultan de forma asíncrona con manejo de estados de carga y error para no interrumpir la experiencia de usuario ante demoras, caídas o restricciones de red/CORS.
+
+## Validaciones y Prevención de Errores
+El proyecto contempla resguardos para mantener la estabilidad de la interfaz y la integridad de los datos:
+
+- **Integridad de campos obligatorios:** los formularios y el esquema en `src/hooks/campos.js` impiden omitir datos esenciales al crear o editar registros.
+- **Tolerancia a datos faltantes:** la renderización y los cálculos están protegidos frente a propiedades ausentes o valores indefinidos en los objetos, evitando que la aplicación se rompa si un registro no cuenta con un dato específico.
+- **Validación y parseo de fechas:** las fechas se validan y procesan en formato `DD/MM/AAAA` para evitar inconsistencias entre navegadores o zonas horarias.
+- **Protección contra borrados inconsistentes:** el control de archivado y eliminación bloquea acciones que puedan dejar inconsistencias (por ejemplo, contratos con meses impagos).
+- **Contingencia de red en APIs:** si las APIs de ICL o IPC no responden o devuelven error, la interfaz informa el estado sin colapsar la app y mantiene la operativa con los datos locales (`localStorage`).
+
 ## Estructura del proyecto
 ```text
 trabajo-practico-final/
