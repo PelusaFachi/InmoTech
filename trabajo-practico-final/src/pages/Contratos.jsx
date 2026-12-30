@@ -7,7 +7,6 @@ export default function Contratos() {
     <section>
       <header>
         <h1>Contratos <FileText></FileText></h1>
-        <p>Seleccioná un contrato para ver toda la información.</p>
       </header>
 
       <CardGrid

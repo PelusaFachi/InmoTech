@@ -7,7 +7,6 @@ export default function Unidades() {
     <section>
       <header>
         <h1>Unidades <Building2></Building2></h1>
-        <p>Seleccioná una unidad para ver toda la información.</p>
       </header>
       <CardGrid
         items={UNIDADES_INICIALES}
