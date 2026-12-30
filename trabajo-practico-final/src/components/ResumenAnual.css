@@ -1,0 +1,76 @@
+.resumen { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    align-items: flex-start; 
+    gap: 1.5rem; 
+    padding: 1rem; 
+}
+
+.resumen__bloque { 
+    flex: 1 1 300px; 
+    max-width: 460px; 
+    overflow: hidden; 
+    border: 1px solid var(--border); 
+    border-top: 4px solid var(--accent); 
+    border-radius: 12px; 
+    box-shadow: 0 6px 16px var(--shadow); 
+}
+
+.resumen__bloque header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0.75rem 1.25rem; 
+}
+
+.resumen__bloque h3 { 
+    margin: 0; 
+    color: var(--text-h); 
+}
+
+.resumen__bloque p { 
+    margin: 0; 
+    padding: 0 1.25rem 0.75rem; 
+    font-size: 0.85rem; 
+    text-align: left; 
+}
+
+.resumen__bloque select { 
+    padding: 0.35rem 0.6rem; 
+    border: 1px solid var(--accent); 
+    border-radius: 6px; 
+    background: var(--bg); 
+    color: var(--text-h); 
+}
+
+.resumen__tabla { 
+    width: 100%; 
+    border-collapse: collapse; 
+}
+
+.resumen__tabla th { 
+    padding: 0.65rem 1.25rem; 
+    background: var(--accent); 
+    color: var(--bg); 
+    text-align: left; 
+}
+
+.resumen__tabla td { 
+    padding: 0.55rem 1.25rem; 
+    border-bottom: 1px solid var(--border); 
+    text-align: left; 
+}
+
+.resumen__tabla th:last-child, .resumen__tabla td:last-child { 
+    text-align: right; 
+    font-variant-numeric: tabular-nums; 
+}
+
+.resumen__tabla tbody tr:nth-child(even) { 
+    background: rgb(127 160 200 / 8%); 
+}
+
+.resumen__tabla tbody tr:hover { 
+    background: rgb(127 160 200 / 18%); 
+}
